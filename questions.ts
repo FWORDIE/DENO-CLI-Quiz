@@ -1,27 +1,14 @@
-// Basic usage
-// Run `deno run quiz.ts`
-
-// // Imports
-
 // // Types
 
 // This is how we tell the computer what to expect for a Question type Object
-type Question = {
+export type Question = {
   question: string; // a string
   answers: string[]; // an array of strings
   correctAnswer: string; // a string
 };
 
-// // Variables
-
-// Alphabet for various reasons
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVXYZ";
-
-// Used to keep score
-let score: number = 0;
-
-// This is an Array of Questions
-const questions: Question[] = [
+// This is an Array of Sample Questions
+export const sampleQuestions: Question[] = [
   {
     question:
       `We really smashed our 'Sounds of Making' event at UBIK but what was the lighting tech, also known as Adidas Tarzan, called?`,
@@ -94,91 +81,133 @@ const questions: Question[] = [
   },
 ];
 
-// // Functions
+// This is an Array of  Questions
+export const questions: Question[] = [];
 
-// A small delay function
-const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
-
-// A small function create blank lines in the console
-const blankLine = (dashed = false) => {
-  if (dashed) {
-    console.log(" ");
-    console.log("- - - - -");
-    console.log(" ");
-  } else {
-    console.log(" ");
-  }
+// This is a personality Quiz
+export type PersonalityAnswer = {
+  answer: string;
+  score: Scores;
 };
 
-// A function which contains the code to ask questions
-const askQuestion = async (question: Question, questionNumber: number) => {
-  blankLine(true);
-
-  // Prints the Question
-  console.log(
-    `${questionNumber + 1}/${questions.length}: ${question.question}`,
-  );
-
-  await delay(200);
-  blankLine();
-
-  // Lists the possible answers with Letters
-  // Loops over all answers in the Array
-  question.answers.forEach((answer: string, index: number) => {
-    console.log(`${alphabet[index]}: ${answer}`);
-  });
-
-  await delay(200);
-  blankLine();
-
-  // Prompts for your answer
-  // Answer equals what ever you type and submit
-  const answer = prompt(
-    `Type Your Answer & Press Enter (e.g. 'A','B','C',...)`,
-  );
-
-  await delay(200);
-  blankLine();
-
-  // Checks if correct answer
-  if (answer?.toUpperCase() == question.correctAnswer) {
-    console.log("Correct Well Done");
-    score++; // Adds to score if correct
-  } else {
-    console.log(`Wrong! The correct answer was ${question.correctAnswer}`);
-  }
-
-  await delay(1000);
-  blankLine();
+export type PersonalitySampleQuestion = {
+  question: string;
+  answers: PersonalityAnswer[];
 };
 
-// This detects if you are running this file as the main program
-if (import.meta.main) {
-  // Welcome Msg
-  console.log("Welcome to my amazing Quiz!");
+export type Scores = {
+  book: number;
+  zine: number;
+};
 
-  await delay(200);
-  alert("Ready to Get Quizy!");
-
-  await delay(200);
-  blankLine(true);
-
-  // Loop over all questions and call the askQuestion function with a question object
-  for (let x = 0; x < questions.length; x++) {
-    await askQuestion(questions[x], x);
-  }
-
-  await delay(200);
-  blankLine(true);
-
-  // Compute scoreMsg based on Score
-  let scoreMsg = "Well Done, You passed Xpub!";
-  if (score < questions.length / 2) {
-    scoreMsg = "You Failed XPub!";
-  }
-
-  // Print score and scoreMsg
-  console.log(`You scored ${score} out of ${questions.length}!`);
-  await delay(200);
-  console.log(`${scoreMsg}`);
-}
+export const personalitySampleQuestions: PersonalitySampleQuestion[] = [
+  {
+    question: "How long is your publication?",
+    answers: [
+      {
+        answer: "Really long",
+        score: {
+          book: 1,
+          zine: 0,
+        },
+      },
+      {
+        answer: "Kinda short",
+        score: {
+          book: 0,
+          zine: 1,
+        },
+      },
+    ],
+  },
+  {
+    question: "What is your publication about?",
+    answers: [
+      {
+        answer: "A normie thing",
+        score: {
+          book: 1,
+          zine: 0,
+        },
+      },
+      {
+        answer: "A super specific niche",
+        score: {
+          book: 0,
+          zine: 1,
+        },
+      },
+    ],
+  },
+  {
+    question: "Where do you plan to distrobute your publication?",
+    answers: [
+      {
+        answer: "Amazon",
+        score: {
+          book: 1,
+          zine: 0,
+        },
+      },
+      {
+        answer: "Indie Bookstore",
+        score: {
+          book: 1,
+          zine: 1,
+        },
+      },
+      {
+        answer: "Zine Fair",
+        score: {
+          book: 0,
+          zine: 1,
+        },
+      },
+    ],
+  },
+  {
+    question: "How are you going to make your publication?",
+    answers: [
+      {
+        answer: "Profesional print studio",
+        score: {
+          book: 1,
+          zine: 0,
+        },
+      },
+      {
+        answer: "With whatever I can find",
+        score: {
+          book: 0,
+          zine: 1,
+        },
+      },
+    ],
+  },
+  {
+    question: "How much is your publication",
+    answers: [
+      {
+        answer: "$$$",
+        score: {
+          book: 1,
+          zine: 0,
+        },
+      },
+      {
+        answer: "$",
+        score: {
+          book: 1,
+          zine: 1,
+        },
+      },
+      {
+        answer: "Free",
+        score: {
+          book: 0,
+          zine: 1,
+        },
+      },
+    ],
+  },
+];
